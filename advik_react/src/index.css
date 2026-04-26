@@ -1,17 +1,150 @@
+/* RESET */
 * {
-  margin : 0;
-  padding : 0;
-  box-sizing : border-box;
-  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
 }
+
 html, body {
-  height : 100%;
+  height: 100%;
   width: 100%;
 }
-body {
-  display : flex;
-  background-color: aquamarine;
-  justify-content : center;
-  align-items : center;
+
+/* BACKGROUND */
+.parent {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #6a0dad, #8e2de2);
+
+  padding: 50px 40px;
+}
+
+/* GRID FIX */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* ✅ FORCE 4 CARDS IN ROW */
+  gap: 30px;
+
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .card-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .card-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CARD */
+.card {
+  background: #f3f3f3;
+  border-radius: 24px;
+  padding: 22px;
+
+  height: 280px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* TOP */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+/* SAVE BUTTON */
+.save-btn {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* TEXT */
+.card-center small {
+  color: #777;
+  font-size: 12px;
+}
+
+.card-center h2 {
+  font-size: 20px;
+  margin: 6px 0 10px;
+}
+
+/* TAGS */
+.tags {
+  display: flex;
+  gap: 8px;
+}
+
+.tags span {
+  font-size: 11px;
+  background: #e0e0e0;
+  padding: 5px 9px;
+  border-radius: 8px;
+}
+
+/* DIVIDER */
+.line {
+  height: 1px;
+  background: #ddd;
+  margin: 12px 0;
+}
+
+/* BOTTOM */
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.salary {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.location {
+  font-size: 12px;
+  color: #777;
+}
+
+/* BUTTON */
+.apply-btn {
+  background: #111;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
 }
